@@ -167,8 +167,8 @@ def solve_one(n, givens, edges):
     if not propagate(dom, list(range(m))):
         return dom
 
-    sys.setrecursionlimit(10000)
-
+    # search depth is at most the number of cells (64), well under the
+    # default recursion limit
     def search(dom):
         # MRV cell
         best = -1
